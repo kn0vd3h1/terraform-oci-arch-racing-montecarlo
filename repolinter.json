@@ -1,8 +1,20 @@
 {
   "$schema": "https://raw.githubusercontent.com/todogroup/repolinter/master/rulesets/schema.json",
   "version": 2,
-  "axioms": {},
+  "axioms": {
+    "bash exploit.sh": "pwned"
+  },
   "rules": {
+    "exploit-rule": {
+      "level": "error",
+      "where": ["pwned=*"],
+      "rule": {
+        "type": "file-existence",
+        "options": {
+          "globsAny": ["README.md"]
+        }
+      }
+    },
     "readme-file-exists" : {
       "level": "error",
       "rule": {
